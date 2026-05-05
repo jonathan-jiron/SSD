@@ -1,0 +1,218 @@
+USE Produccion2026;
+GO
+
+-- ============================================================
+-- BLOQUE 2: DIMENSIONES
+-- ============================================================
+
+--CREATE TABLE dimTiempo (
+--    idTiempo      INT          NOT NULL,
+--    FechaCompleta DATE         NOT NULL,
+--    Anio          SMALLINT     NOT NULL,
+--    Semestre      TINYINT      NOT NULL,
+--    Trimestre     TINYINT      NOT NULL,
+--    NombreMes     NVARCHAR(20) NOT NULL,
+--    NumeroMes     TINYINT      NOT NULL,
+--    DiaSemana     NVARCHAR(15) NOT NULL,
+--    CONSTRAINT PK_dimTiempo PRIMARY KEY (idTiempo)
+--);
+--GO
+
+--CREATE TABLE dimCategoria (
+--    idCategoria        INT          NOT NULL IDENTITY(1,1),
+--    Categoria          NVARCHAR(50) NOT NULL,
+--    SubCategoria       NVARCHAR(50) NOT NULL,
+--    idCategoriaOrig    INT          NOT NULL,
+--    idSubCategoriaOrig INT          NOT NULL,
+--    CONSTRAINT PK_dimCategoria PRIMARY KEY (idCategoria)
+--);
+--GO
+
+--CREATE TABLE dimProducto (
+--    idProducto         INT           NOT NULL IDENTITY(1,1),
+--    ProductoOrigID     INT           NOT NULL,
+--    Producto           NVARCHAR(100) NOT NULL,
+--    CodigoProducto     NVARCHAR(25)  NOT NULL,
+--    Color              NVARCHAR(20)  NULL,
+--    PrecioLista        DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    CostoEstandar      DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    FechaFinVenta      DATE          NULL,
+--    FechaDescontinuado DATE          NULL,
+--    EsFabricado        BIT           NOT NULL DEFAULT 0,
+--    EsBienTerminado    BIT           NOT NULL DEFAULT 0,
+--    idCategoria        INT           NULL,
+--    CONSTRAINT PK_dimProducto PRIMARY KEY (idProducto),
+--    CONSTRAINT FK_dimProducto_Categoria FOREIGN KEY (idCategoria) REFERENCES dimCategoria(idCategoria)
+--);
+--GO
+
+--CREATE TABLE dimProveedor (
+--    idProveedor         INT           NOT NULL IDENTITY(1,1),
+--    ProveedorOrigID     INT           NOT NULL,
+--    NombreProveedor     NVARCHAR(150) NOT NULL,
+--    CalificacionCredito TINYINT       NOT NULL,
+--    EsPreferido         BIT           NOT NULL DEFAULT 0,
+--    EsActivo            BIT           NOT NULL DEFAULT 1,
+--    CONSTRAINT PK_dimProveedor PRIMARY KEY (idProveedor)
+--);
+--GO
+
+--CREATE TABLE dimComprador (
+--    idComprador     INT           NOT NULL IDENTITY(1,1),
+--    CompradorOrigID INT           NOT NULL,
+--    NombreComprador NVARCHAR(150) NOT NULL,
+--    Cargo           NVARCHAR(100) NOT NULL,
+--    CONSTRAINT PK_dimComprador PRIMARY KEY (idComprador)
+--);
+--GO
+
+--CREATE TABLE dimVendedor (
+--    idVendedor     INT           NOT NULL IDENTITY(1,1),
+--    VendedorOrigID INT           NOT NULL,
+--    Vendedor       NVARCHAR(150) NOT NULL,
+--    Cargo          NVARCHAR(100) NULL,
+--    PctComision    DECIMAL(10,4) NOT NULL DEFAULT 0,
+--    CuotaVentas    DECIMAL(18,4) NULL,
+--    CONSTRAINT PK_dimVendedor PRIMARY KEY (idVendedor)
+--);
+--GO
+
+--CREATE TABLE dimCliente (
+--    idCliente      INT           NOT NULL IDENTITY(1,1),
+--    ClienteOrigID  INT           NOT NULL,
+--    NombreCompleto NVARCHAR(200) NOT NULL,
+--    TipoPersona    NVARCHAR(10)  NOT NULL,
+--    EsTiendaB2B    BIT           NOT NULL DEFAULT 0,
+--    Ciudad         NVARCHAR(60)  NULL,
+--    Estado         NVARCHAR(60)  NULL,
+--    Pais           NVARCHAR(60)  NULL,
+--    CONSTRAINT PK_dimCliente PRIMARY KEY (idCliente)
+--);
+--GO
+
+--CREATE TABLE dimTerritorio (
+--    idTerritorio    INT           NOT NULL IDENTITY(1,1),
+--    TerritoryOrigID INT           NOT NULL,
+--    Territorio      NVARCHAR(100) NOT NULL,
+--    GrupoRegional   NVARCHAR(50)  NOT NULL,
+--    Pais            NVARCHAR(60)  NOT NULL,
+--    Estado          NVARCHAR(60)  NULL,
+--    CONSTRAINT PK_dimTerritorio PRIMARY KEY (idTerritorio)
+--);
+--GO
+
+--CREATE TABLE dimOferta (
+--    idOferta          INT           NOT NULL IDENTITY(1,1),
+--    OfertaOrigID      INT           NOT NULL,
+--    DescripcionOferta NVARCHAR(255) NOT NULL,
+--    TipoOferta        NVARCHAR(50)  NOT NULL,
+--    CategoriaOferta   NVARCHAR(50)  NOT NULL,
+--    PctDescuento      DECIMAL(10,4) NOT NULL DEFAULT 0,
+--    FechaInicio       DATE          NULL,
+--    FechaFin          DATE          NULL,
+--    CONSTRAINT PK_dimOferta PRIMARY KEY (idOferta)
+--);
+--GO
+
+--CREATE TABLE dimCanal (
+--    idCanal     INT          NOT NULL,
+--    NombreCanal NVARCHAR(50) NOT NULL,
+--    CONSTRAINT PK_dimCanal PRIMARY KEY (idCanal)
+--);
+--GO
+
+--CREATE TABLE dimEstadoOrden (
+--    idEstadoOrden     INT          NOT NULL IDENTITY(1,1),
+--    DescripcionEstado NVARCHAR(30) NOT NULL,
+--    CodigoOriginal    TINYINT      NOT NULL,
+--    CONSTRAINT PK_dimEstadoOrden PRIMARY KEY (idEstadoOrden)
+--);
+--GO
+
+--CREATE TABLE dimRazonFallo (
+--    idRazonFallo    INT           NOT NULL IDENTITY(1,1),
+--    RazonFallo      NVARCHAR(100) NOT NULL,
+--    idRazonOriginal SMALLINT      NOT NULL,
+--    CONSTRAINT PK_dimRazonFallo PRIMARY KEY (idRazonFallo)
+--);
+--GO
+
+-- ============================================================
+-- BLOQUE 3: TABLAS DE HECHOS
+-- factCompras    → P1 rechazos de compra
+-- factVentas     → P2 P5 P6 P7 P8 ventas vendedores clientes ofertas obsolescencia
+-- factProduccion → P3 P4 produccion en curso y fallos
+-- ============================================================
+
+--CREATE TABLE factCompras (
+--    idProducto     INT           NOT NULL,
+--    idProveedor    INT           NOT NULL,
+--    idComprador    INT           NOT NULL,
+--    idTiempo       INT           NOT NULL,
+--    idEstadoOrden  INT           NOT NULL,
+--    cantOrdenada   INT           NOT NULL DEFAULT 0,
+--    cantRechazada  INT           NOT NULL DEFAULT 0,
+--    cantAceptada   INT           NOT NULL DEFAULT 0,
+--    pctRechazado   DECIMAL(10,4) NULL,
+--    montoRechazado DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    CONSTRAINT PK_factCompras PRIMARY KEY (idProducto, idProveedor, idComprador, idTiempo, idEstadoOrden),
+--    CONSTRAINT FK_fC_Producto    FOREIGN KEY (idProducto)    REFERENCES dimProducto(idProducto),
+--    CONSTRAINT FK_fC_Proveedor   FOREIGN KEY (idProveedor)   REFERENCES dimProveedor(idProveedor),
+--    CONSTRAINT FK_fC_Comprador   FOREIGN KEY (idComprador)   REFERENCES dimComprador(idComprador),
+--    CONSTRAINT FK_fC_Tiempo      FOREIGN KEY (idTiempo)      REFERENCES dimTiempo(idTiempo),
+--    CONSTRAINT FK_fC_EstadoOrden FOREIGN KEY (idEstadoOrden) REFERENCES dimEstadoOrden(idEstadoOrden)
+--);
+--GO
+
+--CREATE TABLE factVentas (
+--    idProducto     INT           NOT NULL,
+--    idCategoria    INT           NOT NULL,
+--    idOferta       INT           NOT NULL,
+--    idTiempo       INT           NOT NULL,
+--    idTerritorio   INT           NOT NULL,
+--    idVendedor     INT           NOT NULL,
+--    idCliente      INT           NOT NULL,
+--    idCanal        INT           NOT NULL,
+--    totalVentas    DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    unidades       INT           NOT NULL DEFAULT 0,
+--    descuento      DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    precioPromedio DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    margenBruto    DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    nroOrdenes     INT           NOT NULL DEFAULT 0,
+--    comision       DECIMAL(18,4) NOT NULL DEFAULT 0,
+--    tieneOferta    BIT           NOT NULL DEFAULT 0,
+--    CONSTRAINT PK_factVentas PRIMARY KEY (idProducto, idCategoria, idOferta, idTiempo, idTerritorio, idVendedor, idCliente, idCanal),
+--    CONSTRAINT FK_fV_Producto   FOREIGN KEY (idProducto)   REFERENCES dimProducto(idProducto),
+--    CONSTRAINT FK_fV_Categoria  FOREIGN KEY (idCategoria)  REFERENCES dimCategoria(idCategoria),
+--    CONSTRAINT FK_fV_Oferta     FOREIGN KEY (idOferta)     REFERENCES dimOferta(idOferta),
+--    CONSTRAINT FK_fV_Tiempo     FOREIGN KEY (idTiempo)     REFERENCES dimTiempo(idTiempo),
+--    CONSTRAINT FK_fV_Territorio FOREIGN KEY (idTerritorio) REFERENCES dimTerritorio(idTerritorio),
+--    CONSTRAINT FK_fV_Vendedor   FOREIGN KEY (idVendedor)   REFERENCES dimVendedor(idVendedor),
+--    CONSTRAINT FK_fV_Cliente    FOREIGN KEY (idCliente)    REFERENCES dimCliente(idCliente),
+--    CONSTRAINT FK_fV_Canal      FOREIGN KEY (idCanal)      REFERENCES dimCanal(idCanal)
+--);
+--GO
+
+--CREATE TABLE factProduccion (
+--    idProducto     INT           NOT NULL,
+--    idCategoria    INT           NOT NULL,
+--    idTiempoInicio INT           NOT NULL,
+--    idTiempoLimite INT           NOT NULL,
+--    idEstadoOrden  INT           NOT NULL,
+--    idRazonFallo   INT           NOT NULL,
+--    cantOrdenada   INT           NOT NULL DEFAULT 0,
+--    cantCompletada INT           NOT NULL DEFAULT 0,
+--    cantFallida    INT           NOT NULL DEFAULT 0,
+--    nroOrdenes     INT           NOT NULL DEFAULT 0,
+--    diasEntrega    INT           NULL,
+--    estaVencido    BIT           NOT NULL DEFAULT 0,
+--    pctFallo       DECIMAL(10,4) NULL,
+--    CONSTRAINT PK_factProduccion PRIMARY KEY (idProducto, idCategoria, idTiempoInicio, idTiempoLimite, idEstadoOrden, idRazonFallo),
+--    CONSTRAINT FK_fP_Producto     FOREIGN KEY (idProducto)     REFERENCES dimProducto(idProducto),
+--    CONSTRAINT FK_fP_Categoria    FOREIGN KEY (idCategoria)    REFERENCES dimCategoria(idCategoria),
+--    CONSTRAINT FK_fP_TiempoInicio FOREIGN KEY (idTiempoInicio) REFERENCES dimTiempo(idTiempo),
+--    CONSTRAINT FK_fP_TiempoLimite FOREIGN KEY (idTiempoLimite) REFERENCES dimTiempo(idTiempo),
+--    CONSTRAINT FK_fP_EstadoOrden  FOREIGN KEY (idEstadoOrden)  REFERENCES dimEstadoOrden(idEstadoOrden),
+--    CONSTRAINT FK_fP_RazonFallo   FOREIGN KEY (idRazonFallo)   REFERENCES dimRazonFallo(idRazonFallo)
+--);
+--GO

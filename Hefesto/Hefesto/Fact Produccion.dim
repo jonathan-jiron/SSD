@@ -1,0 +1,243 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="b8c402da-257f-4feb-a98b-714a7fbcdcf9" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Fact Produccion</ID>
+  <Name>Fact Produccion</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="cb1d735a-0da7-425b-9bdb-89bf95be1764">
+    <DataSourceViewID>Produccion2026</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="2dd0d463-e53f-48ec-b8c4-7b18700cac18">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="667f879e-bc38-44c8-b9cc-72ff8b7d62ef">
+      <ID>Id Producto</ID>
+      <Name>Id Producto</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="ca81e247-afdb-400c-9fc2-8c52a0c7daf7">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="bb8d440d-aeb8-4fe3-83fb-5a6cfddac910">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idProducto</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="677b49c9-b18f-43f9-b0c1-74b43145daf3">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5754eb78-0d81-4fae-aea1-0716559b226d">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idCategoria</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="462308d2-9561-42df-99fd-9852a5b08ec0">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ee0e2306-2faa-4353-af49-1dfefc7b1cf8">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idTiempoInicio</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="8b8c78e8-58fd-4847-ad5c-18e267128b67">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="230f1791-731c-42a4-9f00-91004241a698">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idTiempoLimite</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="363cbe0d-a8e8-46dc-bf20-bd6b19099de3">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="95b4c54b-1783-4a68-93e0-e3459362b16c">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idEstadoOrden</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="f3aff68e-641f-4a90-93a8-33f26ec2899e">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5e9bef24-94a8-47cb-b27a-53723b8f2014">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idRazonFallo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="f1a6abc2-87fb-4303-a203-dd11bec42bfb">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="ea453b9b-0eb1-47fd-a7a1-3a26efc78e92">
+          <TableID>dbo_factProduccion</TableID>
+          <ColumnID>idProducto</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="e03645e6-a3e2-4238-b351-916da60c4e69">
+          <AttributeID>Id Tiempo Inicio</AttributeID>
+          <Name>Id Tiempo Inicio</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="e4182f39-9a1a-49ff-91cb-ffa4832bf4cc">
+          <AttributeID>Id Razon Fallo</AttributeID>
+          <Name>Id Razon Fallo</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="703ddf32-c1e3-48bd-b46c-8a38f8d5191a">
+          <AttributeID>Id Categoria</AttributeID>
+          <Name>Id Categoria</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="c725cfb3-07a4-4b2e-87b1-2e7b9eb6f93a">
+          <AttributeID>Id Tiempo Limite</AttributeID>
+          <Name>Id Tiempo Limite</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="25f28e6e-4189-41fd-8d1d-4a49303f0987">
+          <AttributeID>Id Estado Orden</AttributeID>
+          <Name>Id Estado Orden</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="7e1d2711-8518-46bb-adbb-a1cdaaa2cc03">
+          <AttributeID>Fact Produccion - Id Producto</AttributeID>
+          <Name>Fact Produccion - Id Producto</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="95499bc1-4ae4-46cc-ac79-73c463583c90">
+      <ID>Id Tiempo Inicio</ID>
+      <Name>Id Tiempo Inicio</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="36008e82-3ba8-4341-9f17-661216c36ee5">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="490ed3d2-b89c-4b14-83bc-aa33b6b8c307">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idTiempoInicio</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="a10a190a-ee72-4504-bd8a-cbcfb1fe591b">
+      <ID>Id Razon Fallo</ID>
+      <Name>Id Razon Fallo</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="9e7f8ff0-5494-47cc-957c-b67a09c1bfdd">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="61ea76e8-0729-4f2a-bb07-93dcc0ed67c4">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idRazonFallo</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="9ffdaaf2-c305-4e2e-98e1-3607516301c5">
+      <ID>Id Categoria</ID>
+      <Name>Id Categoria</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6d336c93-0a2a-4278-9888-68b4a82952dc">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="06cb8117-b23d-4695-bb20-695cdd00811c">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idCategoria</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="91d56d2b-4e87-444a-a63a-54d80fcc5c33">
+      <ID>Id Tiempo Limite</ID>
+      <Name>Id Tiempo Limite</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="66856d2e-e908-4def-b7c2-89e0a6953f2c">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ae9b8ef2-5b00-48db-8285-e4e439237c1e">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idTiempoLimite</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4243fd11-3de1-4f27-8059-a6614b65240c">
+      <ID>Id Estado Orden</ID>
+      <Name>Id Estado Orden</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="e8ed6f3b-32cc-432c-af5b-15b744b4393a">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="a49e190b-249c-4fd8-83de-7f6511c78ded">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idEstadoOrden</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="d7cf6707-fa1a-4deb-81c0-88e8b1226d6e">
+      <ID>Fact Produccion - Id Producto</ID>
+      <Name>Fact Produccion - Id Producto</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d6ba780f-937e-411a-9b9e-62cb98553c08">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="11da9313-99f7-4de6-8c8c-ea2b1359ad6f">
+            <TableID>dbo_factProduccion</TableID>
+            <ColumnID>idProducto</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

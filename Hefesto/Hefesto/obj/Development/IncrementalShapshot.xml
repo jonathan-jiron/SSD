@@ -1,0 +1,152 @@
+﻿<DeploymentSnapshot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0">
+  <Target>
+    <Database>Hefesto</Database>
+    <Server>JJ\multi</Server>
+    <ConnectionString>Data Source=JJ\multi;Timeout=0</ConnectionString>
+  </Target>
+  <Options>
+    <TransactionalDeployment>false</TransactionalDeployment>
+    <PartitionDeployment>DeployPartitions</PartitionDeployment>
+    <RoleDeployment>DeployRolesRetainMembers</RoleDeployment>
+    <ProcessingOption>DoNotProcess</ProcessingOption>
+    <OutputScript></OutputScript>
+    <ImpactAnalysisFile></ImpactAnalysisFile>
+    <ConfigurationSettingsDeployment>Deploy</ConfigurationSettingsDeployment>
+    <OptimizationSettingsDeployment>Deploy</OptimizationSettingsDeployment>
+    <WriteBackTableCreation>UseExisting</WriteBackTableCreation>
+  </Options>
+  <Snapshot>
+    <ObjectSnapshots>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.RelationalDataSource</Type>
+        <TimeStamp>GH8vBVcAXMlcS9N12Ly7NFup68A=4/5/2026 20:05:374/5/2026 20:05:37</TimeStamp>
+        <ID>
+          <String>Produccion2026</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.DataSourceView</Type>
+        <TimeStamp>KyYmovglM6qZkIEedssRxR+JFoE=4/5/2026 20:06:124/5/2026 20:06:11</TimeStamp>
+        <ID>
+          <String>Produccion2026</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>qq0Xx5KPMRwTWTF1uURShVFrms4=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Producto</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>Ijbiq/0eROBkCphdM6ZxLGvqxEc=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Proveedor</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>u8POxQtWoKBBoywm4dQ167mcT5c=4/5/2026 20:07:024/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Estado Orden</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>1OgME23ghXjKTOJcnGuKk2mY9yQ=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Comprador</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>LtOJGHJiOMrH8wGgTprCO1T1J7w=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Tiempo</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>x+2vuftmL9eSLleapSEJWs7b00Q=4/5/2026 20:07:024/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Razon Fallo</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>sJzbePPcP2sjoPxyhv1tVz2S8pw=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Categoria</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>oV3n9+vFnIEc2AcEhiGXkai0Uvo=4/5/2026 20:07:024/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Fact Produccion</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>6oDOZV9F5B57kJHThzGNRIUXlEE=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Vendedor</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>sTbxXO/1Z+X+q7Zd6Vq980mv42k=4/5/2026 20:07:024/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Oferta</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>mV1hjkdJqH3aDlAnHI9P3Tnc9rc=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Canal</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>56L6AQUdZeujiLSFKPdydXd8Ndw=4/5/2026 20:07:024/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Territorio</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>i4QYWwj2H3S+GYNALs3HrJXMnEQ=4/5/2026 20:11:254/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Dim Cliente</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Dimension</Type>
+        <TimeStamp>tcQnbA0HVXMeKeSjGBOyyzwOONI=4/5/2026 20:07:024/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Fact Ventas</String>
+        </ID>
+      </ObjectSnapshot>
+      <ObjectSnapshot>
+        <Type>Microsoft.AnalysisServices.Cube</Type>
+        <TimeStamp>dD+mhHzhaWja0f/WUFJsjX5Px7U=4/5/2026 20:11:254/5/2026 20:07:02oofvK2BSUXErbN1Dz/hdqrvMDjg=4/5/2026 20:07:024/5/2026 20:07:02</TimeStamp>
+        <ID>
+          <String>Produccion2026</String>
+        </ID>
+      </ObjectSnapshot>
+    </ObjectSnapshots>
+    <DatabaseSnapshot>
+      <Type>Microsoft.AnalysisServices.Database</Type>
+      <TimeStamp>Ts4E4eWntiBUMBeMvnfTVpkJoWs=4/5/2026 20:02:434/5/2026 20:02:43</TimeStamp>
+      <ID>
+        <String>Hefesto</String>
+      </ID>
+    </DatabaseSnapshot>
+    <Granularity>Coarse</Granularity>
+  </Snapshot>
+  <AssemblyLocations />
+  <ProcessingComplete>true</ProcessingComplete>
+  <LastDeployed>2026-05-05T01:11:32.823333Z</LastDeployed>
+</DeploymentSnapshot>
